@@ -159,9 +159,66 @@ h4 { font-size: 1.08rem; font-weight: 600; font-stretch: 100%; }
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .skill-group h3 { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
-.chips li {
-    background: var(--mist); border: 1px solid var(--line);
-    padding: 6px 13px; border-radius: 999px; font-size: 0.97rem;
+.chip {
+    --dot: var(--blue);
+    display: inline-flex; align-items: center; gap: 8px;
+    font: inherit; font-size: 0.97rem; color: var(--ink); cursor: pointer;
+    background: var(--white); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 8px 6px 12px;
+    transition: border-color .18s ease, background-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); flex: none; }
+.chip:not(:has(.chip-count)) { padding-right: 14px; }
+.skill-group:nth-child(2) .chip { --dot: var(--ink); }
+.skill-group:nth-child(3) .chip { --dot: var(--amber); }
+.chip-count {
+    min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+    display: inline-grid; place-items: center;
+    background: var(--mist); color: var(--blue); font-weight: 600; font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+}
+.chip:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 6px 14px -8px rgba(31, 95, 174, .55); }
+.chip[aria-expanded="true"] { background: var(--blue); border-color: var(--blue); color: var(--white); transform: translateY(-2px); }
+.chip[aria-expanded="true"]::before { background: var(--white); }
+.chip[aria-expanded="true"] .chip-count { background: rgba(255,255,255,.2); color: var(--white); }
+.chip:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+/* Apparition des compétences, une seule fois à l'arrivée dans la section */
+.skills.js-reveal .chips li { opacity: 0; transform: translateY(10px); }
+.skills.js-reveal.is-visible .chips li {
+    opacity: 1; transform: none;
+    transition: opacity .45s ease, transform .45s ease;
+    transition-delay: calc(var(--i) * 35ms);
+}
+.skills.js-reveal .skill-group h3 { background-image: linear-gradient(var(--ink), var(--ink)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 2px; border-bottom-color: transparent; }
+.skills.js-reveal.is-visible .skill-group h3 { background-size: 100% 2px; transition: background-size .7s ease; }
+
+/* Fenêtre « Utilisé dans » */
+#competences .wrap { position: relative; }
+.skill-pop {
+    position: absolute; z-index: 20; width: min(320px, calc(100% - 24px));
+    background: var(--white); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 16px; box-shadow: 0 18px 40px -18px rgba(19, 34, 58, .45);
+    animation: pop-in .16s ease;
+}
+.skill-pop::before {
+    content: ""; position: absolute; top: -7px; left: var(--fleche, 24px);
+    width: 12px; height: 12px; background: var(--white);
+    border-left: 1px solid var(--line); border-top: 1px solid var(--line); transform: rotate(45deg);
+}
+.skill-pop p.pop-title { font-family: var(--display); font-weight: 600; font-stretch: 112%; margin-bottom: 6px; }
+.skill-pop p.pop-text { color: var(--slate); }
+.skill-pop ul { list-style: none; }
+.skill-pop li { padding: 5px 0; border-top: 1px solid var(--mist); }
+.skill-pop li:first-child { border-top: 0; }
+.skill-pop a { font-weight: 600; text-underline-offset: 4px; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .skills.js-reveal .chips li { opacity: 1; transform: none; }
+    .skills.js-reveal .skill-group h3 { background-size: 100% 2px; }
+    .chip, .chip:hover { transition: none; transform: none; }
+    .skill-pop { animation: none; }
 }
 
 /* Projets */

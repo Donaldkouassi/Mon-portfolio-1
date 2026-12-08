@@ -136,3 +136,105 @@ function initFluxDonnees() {
         if (document.hidden) { arreter(); } else if (actif) { demarrer(); }
     });
 }
+
+// Compétences : apparition progressive et fenêtre « Utilisé dans »
+document.addEventListener('DOMContentLoaded', function () {
+    var zone = document.querySelector('.skills');
+    var pop = document.querySelector('.skill-pop');
+    if (!zone || !pop) { return; }
+    var conteneur = pop.parentElement;
+    var ouvert = null, delaiFermeture = null;
+    var survolPrecis = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if ('IntersectionObserver' in window) {
+        zone.classList.add('js-reveal');
+        var obs = new IntersectionObserver(function (entrees) {
+            if (entrees[0].isIntersecting) { zone.classList.add('is-visible'); obs.disconnect(); }
+        }, { threshold: 0.25 });
+        obs.observe(zone);
+    }
+
+    function remplir(chip) {
+        pop.textContent = '';
+        var titre = document.createElement('p');
+        titre.className = 'pop-title';
+        if (chip.dataset.projets) {
+            titre.textContent = 'Utilisé dans';
+            pop.appendChild(titre);
+            var liste = document.createElement('ul');
+            chip.dataset.projets.split(';').forEach(function (item) {
+                var morceaux = item.split('|');
+                var li = document.createElement('li');
+                var a = document.createElement('a');
+                a.textContent = morceaux[0];
+                a.href = morceaux[1];
+                if (morceaux[1].indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener'; }
+                a.addEventListener('click', fermer);
+                li.appendChild(a);
+                liste.appendChild(li);
+            });
+            pop.appendChild(liste);
+        } else {
+            titre.textContent = 'En pratique';
+            pop.appendChild(titre);
+            var texte = document.createElement('p');
+            texte.className = 'pop-text';
+            texte.textContent = chip.dataset.contexte;
+            pop.appendChild(texte);
+        }
+    }
+
+    function placer(chip) {
+        var rc = conteneur.getBoundingClientRect();
+        var rb = chip.getBoundingClientRect();
+        var largeur = pop.offsetWidth;
+        var gauche = rb.left - rc.left;
+        var max = rc.width - largeur;
+        gauche = Math.max(0, Math.min(gauche, max));
+        pop.style.left = gauche + 'px';
+        pop.style.top = (rb.bottom - rc.top + 10) + 'px';
+        var fleche = rb.left - rc.left - gauche + Math.min(24, rb.width / 2);
+        pop.style.setProperty('--fleche', Math.max(12, Math.min(fleche, largeur - 24)) + 'px');
+    }
+
+    function ouvrir(chip) {
+        clearTimeout(delaiFermeture);
+        if (ouvert && ouvert !== chip) { ouvert.setAttribute('aria-expanded', 'false'); }
+        ouvert = chip;
+        chip.setAttribute('aria-expanded', 'true');
+        remplir(chip);
+        pop.hidden = false;
+        placer(chip);
+    }
+
+    function fermer() {
+        if (ouvert) { ouvert.setAttribute('aria-expanded', 'false'); }
+        ouvert = null;
+        pop.hidden = true;
+    }
+
+    function fermerBientot() {
+        clearTimeout(delaiFermeture);
+        delaiFermeture = setTimeout(fermer, 180);
+    }
+
+    zone.querySelectorAll('.chip').forEach(function (chip) {
+        chip.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (ouvert === chip && !survolPrecis) { fermer(); } else { ouvrir(chip); }
+        });
+        if (survolPrecis) {
+            chip.addEventListener('mouseenter', function () { ouvrir(chip); });
+            chip.addEventListener('mouseleave', fermerBientot);
+        }
+        chip.addEventListener('focus', function () { if (survolPrecis) { ouvrir(chip); } });
+    });
+
+    pop.addEventListener('mouseenter', function () { clearTimeout(delaiFermeture); });
+    pop.addEventListener('mouseleave', fermerBientot);
+    document.addEventListener('click', function (e) { if (!pop.contains(e.target)) { fermer(); } });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && ouvert) { var c = ouvert; fermer(); c.focus(); }
+    });
+    window.addEventListener('resize', function () { if (ouvert) { placer(ouvert); } });
+});
