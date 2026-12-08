@@ -50,7 +50,7 @@
                     <tbody>
                         <tr><th scope="row">Basé à</th><td>Abidjan, Côte d’Ivoire</td></tr>
                         <tr><th scope="row">Spécialité</th><td>Data engineering, statistique</td></tr>
-                        <tr><th scope="row">Outils</th><td>Python, SQL, Git, Docker</td></tr>
+                        <tr><th scope="row">Outils</th><td>Python, SQL, dbt, Airflow, Docker</td></tr>
                         <tr><th scope="row">Recherche</th><td>Alternance, stage ou poste en data</td></tr>
                     </tbody>
                 </table>
@@ -146,10 +146,14 @@
                     <h3>Données</h3>
                     <ul class="chips">
                         <li>Python (pandas)</li>
-                        <li>SQL</li>
-                        <li>Pipelines ETL</li>
+                        <li>SQL et PostgreSQL</li>
+                        <li>dbt</li>
+                        <li>Apache Airflow</li>
+                        <li>Kafka</li>
+                        <li>Pipelines ETL et ELT</li>
+                        <li>Schéma en étoile</li>
                         <li>Statistique et probabilités</li>
-                        <li>Tableaux de bord</li>
+                        <li>Tableau et Power BI</li>
                         <li>Mention, Talkwalker</li>
                     </ul>
                 </div>
@@ -160,8 +164,9 @@
                         <li>Linux</li>
                         <li>Docker (bases)</li>
                         <li>HTML et CSS</li>
-                        <li>JavaScript</li>
-                        <li>GitHub Pages</li>
+                        <li>Pytest</li>
+                        <li>JavaScript et React</li>
+                        <li>PHP et Laravel</li>
                     </ul>
                 </div>
                 <div class="skill-group">
@@ -181,33 +186,70 @@
     <section id="projets" class="section section-tint">
         <div class="wrap">
             <h2>Projets</h2>
-            <p class="section-intro">Des applications web réalisées pendant ma formation, en HTML, CSS et JavaScript.</p>
-            <div class="projects">
-                <article class="project">
-                    <img src="images/generateur-devis.jpg" alt="Aperçu du générateur de devis" loading="lazy">
-                    <div class="project-body">
-                        <h3>Générateur de devis</h3>
-                        <p>Calcule automatiquement un devis à partir des prestations choisies.</p>
-                        <a href="projets/generateur-devis/index.html" class="link">Voir le projet</a>
+            <p class="section-intro">Des pipelines de données complets, du fichier brut au tableau de bord, et des applications web. Le code de chaque projet est public sur GitHub.</p>
+            <div class="cases">
+                <article class="case">
+                    <div class="case-text">
+                        <p class="case-kind">Pipeline ELT avec dbt</p>
+                        <h3>Pipeline santé publique : COVID-19</h3>
+                        <p>Les séries COVID-19 de Johns Hopkins arrivent en format large (1 143 colonnes de dates) avec des cumuls et des corrections rétroactives. Le pipeline les transforme en un modèle en étoile fiable, idempotent et testé.</p>
+                        <p class="case-stack">Python, PostgreSQL, dbt, Docker, SQL</p>
+                        <a href="https://github.com/Donaldkouassi/pipeline-sante" class="link" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+                    </div>
+                    <div class="case-data">
+                        <ol class="flow" aria-label="Étapes du pipeline"><li>Source JHU CSSE</li><li>Raw (JSONB)</li><li>Staging dbt</li><li>Marts en étoile</li></ol>
+                        <dl class="stats"><div><dt>lignes en staging</dt><dd>973 836</dd></div><div><dt>lignes de faits</dt><dd>331 470</dd></div><div><dt>tests de qualité réussis</dt><dd>21</dd></div></dl>
                     </div>
                 </article>
-                <article class="project">
-                    <img src="images/todo-list.jpg" alt="Aperçu de l’application To-Do List" loading="lazy">
-                    <div class="project-body">
-                        <h3>To-Do List</h3>
-                        <p>Ajoute, coche et supprime les tâches du quotidien.</p>
-                        <a href="projets/todo-list/index.html" class="link">Voir le projet</a>
+                <article class="case">
+                    <div class="case-text">
+                        <p class="case-kind">Architecture médaillon orchestrée avec Airflow</p>
+                        <h3>Ventes de véhicules</h3>
+                        <p>Un fichier brut de plus d’un demi-million de ventes, nettoyé couche par couche puis exposé en vues analytiques pour un tableau de bord Tableau.</p>
+                        <p class="case-stack">Python, PostgreSQL 16, Airflow 2.10, Docker, Pytest, Tableau</p>
+                        <a href="https://github.com/Donaldkouassi/projet-ventes-vehicules" class="link" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+                    </div>
+                    <div class="case-data">
+                        <ol class="flow" aria-label="Étapes du pipeline"><li>CSV Kaggle</li><li>Bronze</li><li>Silver</li><li>Gold</li><li>Tableau</li></ol>
+                        <dl class="stats"><div><dt>lignes brutes traitées</dt><dd>558 837</dd></div><div><dt>tests automatisés</dt><dd>18</dd></div><div><dt>durée du pipeline</dt><dd>11 s</dd></div></dl>
                     </div>
                 </article>
-                <article class="project">
-                    <img src="images/calculatrice.jpg" alt="Aperçu de la calculatrice" loading="lazy">
-                    <div class="project-body">
-                        <h3>Calculatrice</h3>
-                        <p>Effectue les opérations de base dans le navigateur.</p>
-                        <a href="projets/calculatrice/index.html" class="link">Voir le projet</a>
+                <article class="case">
+                    <div class="case-text">
+                        <p class="case-kind">Entrepôt de données et chargement incrémental</p>
+                        <h3>Data Warehouse MacroBus</h3>
+                        <p>Chaîne décisionnelle d’un vendeur de véhicules présent en France, au Maroc, au Sénégal et en Côte d’Ivoire : schéma en étoile, chargements incrémentaux et contrôles de qualité.</p>
+                        <p class="case-stack">Python, PostgreSQL, SQL, Docker, Pytest, Tableau</p>
+                        <a href="https://github.com/Donaldkouassi/projet-macrobus-datawarehouse" class="link" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+                    </div>
+                    <div class="case-data">
+                        <ol class="flow" aria-label="Étapes du pipeline"><li>Base source</li><li>ETL Python</li><li>Data Warehouse</li><li>Vues SQL</li><li>Tableau</li></ol>
+                        <dl class="stats"><div><dt>lignes de ventes</dt><dd>25 067</dd></div><div><dt>table de faits et dimensions</dt><dd>1 + 5</dd></div><div><dt>tests de qualité</dt><dd>8</dd></div></dl>
+                    </div>
+                </article>
+                <article class="case">
+                    <div class="case-text">
+                        <p class="case-kind">Application web full stack</p>
+                        <h3>EcoSignal CI</h3>
+                        <p>Plateforme de signalement et de suivi des dépôts de déchets urbains en Côte d’Ivoire : les citoyens signalent, l’administration planifie les collectes et suit les statistiques.</p>
+                        <p class="case-stack">React, Laravel, Sanctum, MySQL, PHPUnit</p>
+                        <a href="https://github.com/Donaldkouassi/ecosignal-ci" class="link" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+                    </div>
+                    <div class="case-data">
+                        <ol class="flow" aria-label="Étapes du pipeline"><li>Interface React</li><li>API REST Laravel</li><li>Base MySQL</li></ol>
+                        <dl class="stats"><div><dt>espaces : citoyen et administrateur</dt><dd>2</dd></div><div><dt>routes d’API</dt><dd>13</dd></div><div><dt>scénarios testés</dt><dd>8</dd></div></dl>
                     </div>
                 </article>
             </div>
+
+            <h3 class="others-title">Autres projets web</h3>
+            <ul class="others">
+                <li><a href="https://github.com/Donaldkouassi/bibliotheque-en-ligne" target="_blank" rel="noopener">Bibliothèque en ligne</a><span>PHP, MySQL</span></li>
+                <li><a href="https://github.com/Donaldkouassi/mini_garage" target="_blank" rel="noopener">Gestion de garage</a><span>Laravel, MySQL</span></li>
+                <li><a href="projets/generateur-devis/index.html">Générateur de devis</a><span>HTML, CSS, JavaScript</span></li>
+                <li><a href="projets/todo-list/index.html">To-Do List</a><span>HTML, CSS, JavaScript</span></li>
+                <li><a href="projets/calculatrice/index.html">Calculatrice</a><span>HTML, CSS, JavaScript</span></li>
+            </ul>
         </div>
     </section>
 
