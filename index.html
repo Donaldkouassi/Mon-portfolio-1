@@ -3,325 +3,251 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Portfolio - Kouassi Donald</title>
-
- <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<link rel="stylesheet" href="style.css">
+    <title>Donald Kouassi, Data Engineer en formation</title>
+    <meta name="description" content="Portfolio de Donald Kouassi, Data Engineer en formation basé à Abidjan : parcours, compétences data et web, projets et contact.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,600;112,600;112,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <nav>
-        <div class="container">
-            <a href="#accueil" class="nav-logo">Bienvenue</a>
-            
-            <ul>
-                
-                <li><a href="index.html">Accueil</a></li>
-                 <li><a href="a-propos.html">A propos</a></li>  
-                 <li><a href="competences.html">Compétences</a></li> 
-                 <li><a href="portfolio.html">Portfolio</a></li> 
-                 <li><a href="services.html">Services</a></li> 
-                 <li><a href="contact.html">Contact</a></li> 
-                
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="topbar">
+    <div class="wrap topbar-inner">
+        <a href="#accueil" class="brand">Donald Kouassi</a>
+        <nav aria-label="Navigation principale">
+            <ul class="menu">
+                <li><a href="#parcours">Parcours</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact" class="menu-cta">Me contacter</a></li>
             </ul>
-            <ul class="social-icons">
-                <li><a href="https://www.linkedin.com/in/" target="_blank"><i class="fa-brands fa-linkedin"></i></a></li>
-                
-                <li><a href="https://facebook.com/" target="_blank"><i class="fa-brands fa-facebook"></i></a></li>
-                
-                </ul>
-                 
-        </div></div>
-    </nav>
-
-   <header id="accueil" class="section-hero">
-    <div class="container hero-layout">
-        
-        <div class="hero-text">
-            <p class="hero-welcome">Salut, c'est moi</p>
-            <h1>Kouassi Donald</h1> 
-            <h2 class="hero-role">Et je suis <span class="highlight">Data Engineer</span> en formation</h2>
-            
-            <p class="hero-subtitle">
-                Je transforme des données brutes en informations fiables et utiles : collecte, traitement, analyse et automatisation,
-                avec une base solide en statistique et en développement web.
-            </p>
-            
-            <div class="hero-buttons">
-                <a href="portfolio.html" class="btn">Voir mes projets</a>
-                </div>
-        </div>
-
-        <div class="hero-image-box">
-            <img src="images/photo-profil.jpg" alt="Kouassi Donald" class="profile-pic">
-        </div>
-
+        </nav>
     </div>
 </header>
-    <section id="a-propos" class="section-about">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h2>À propos</h2> 
-                    <p>Je m’appelle Kouassi Kouadio Yves Jean Donald. Je suis Data Engineer en formation : je construis des pipelines pour collecter, nettoyer et rendre exploitables les données, avec une base solide en statistique et en développement web.</p>
-                    <p>Côté formation, je suis en Master 2 Data Engineering (ISAE-ISM Paris), en Master 2 Probabilités &amp; Statistique, spécialité Statistique (Université Félix Houphouët-Boigny), et en MBA Big Data &amp; Intelligence Artificielle (STUDI, certification prévue en juin 2027). J’ai aussi une Licence en Mathématiques &amp; Informatique et un titre RNCP niveau 6 de Chargé de communication. En parallèle, je me forme au DevOps avec le programme D-CLIC de l’OIF, où j’ai validé trois badges en développement web (débutant, intermédiaire et approfondi).</p>
-                    <p>Mon parcours professionnel me donne un regard concret sur l’usage des données. Je suis Chargé de communication au CNRAO depuis 2023 et j’accompagne l’Agence Zeïna &amp; Co sur ses dossiers administratifs et ses réseaux sociaux. Comme analyste médias &amp; data pour Polaris ASSO, j’ai piloté le monitoring digital du projet Kouman (Côte d’Ivoire et Sénégal) : collecte et analyse de données avec Mention et Talkwalker, puis rapports stratégiques. J’ai aussi géré la communication digitale du projet ISF à ICC Paris.</p>
-                    <p>Je cherche aujourd’hui une opportunité en data engineering ou en analyse de données (alternance, stage, mission ou poste) pour mettre en pratique mes compétences sur des projets réels, et faire le lien entre les données et les personnes qui les utilisent.</p>
-                    
-                    <a href="_CV - Donald Kouassi (2).pdf" class="btn" download>Télécharger mon CV</a>
+
+<main id="contenu">
+
+    <section id="accueil" class="hero">
+        <div class="wrap hero-grid">
+            <div class="hero-text">
+                <p class="hero-hello">Bonjour, je suis Donald Kouassi.</p>
+                <h1>Data Engineer en formation, avec une base solide en statistique.</h1>
+                <p class="lead">Je construis des chaînes de traitement qui collectent, nettoient et rendent exploitables les données, pour que les équipes décident sur des chiffres fiables.</p>
+                <div class="actions">
+                    <a href="#contact" class="btn btn-primary">Me contacter</a>
+                    <a href="_CV - Donald Kouassi (2).pdf" class="btn btn-ghost" download>Télécharger mon CV</a>
                 </div>
-                <div class="about-image">
-                    <img src="images/photo-profil.jpg" alt="Photo de Kouassi Donald">
+            </div>
+
+            <aside class="profile" aria-label="Profil en bref">
+                <img src="images/photo-profil.jpg" alt="Portrait de Donald Kouassi" class="profile-photo" width="700" height="700">
+                <table class="profile-table">
+                    <caption>Profil en bref</caption>
+                    <tbody>
+                        <tr><th scope="row">Basé à</th><td>Abidjan, Côte d’Ivoire</td></tr>
+                        <tr><th scope="row">Spécialité</th><td>Data engineering, statistique</td></tr>
+                        <tr><th scope="row">Outils</th><td>Python, SQL, Git, Docker</td></tr>
+                        <tr><th scope="row">Recherche</th><td>Alternance, stage ou poste en data</td></tr>
+                    </tbody>
+                </table>
+            </aside>
+        </div>
+    </section>
+
+    <section id="a-propos" class="section">
+        <div class="narrow">
+            <h2>À propos</h2>
+            <p>Je viens des mathématiques et de la communication. Cette double culture guide ma façon de travailler : des données rigoureuses d’un côté, des résultats compréhensibles par tous de l’autre.</p>
+            <p>Aujourd’hui, je me spécialise en data engineering et en statistique, et je me forme au DevOps pour automatiser et déployer mes projets. Je cherche une opportunité pour mettre ces compétences au service de projets réels, en Côte d’Ivoire ou en France.</p>
+        </div>
+    </section>
+
+    <section id="parcours" class="section section-tint">
+        <div class="wrap">
+            <h2>Parcours</h2>
+            <div class="timelines">
+                <div>
+                    <h3 class="timeline-title">Expérience</h3>
+                    <ol class="timeline">
+                        <li>
+                            <p class="when">Depuis 2023</p>
+                            <h4>Chargé de communication</h4>
+                            <p class="where">CNRAO, Abidjan</p>
+                            <p class="what">Communication institutionnelle d’un hôpital public national : rapports, campagnes, contenus de sensibilisation.</p>
+                        </li>
+                        <li>
+                            <p class="when">Depuis 2022</p>
+                            <h4>Assistant administratif et réseaux sociaux</h4>
+                            <p class="where">Agence Zeïna &amp; Co</p>
+                            <p class="what">Suivi des dossiers administratifs et financiers, gestion des réseaux sociaux.</p>
+                        </li>
+                        <li>
+                            <p class="when">Février à juillet 2025</p>
+                            <h4>Consultant analyste médias &amp; data</h4>
+                            <p class="where">Polaris ASSO, projet Kouman</p>
+                            <p class="what">Monitoring digital en Côte d’Ivoire et au Sénégal : collecte et analyse de données avec Mention et Talkwalker, rapports stratégiques.</p>
+                        </li>
+                        <li>
+                            <p class="when">2021 à 2023</p>
+                            <h4>Responsable communication digitale</h4>
+                            <p class="where">Projet ISF, ICC Paris</p>
+                            <p class="what">Pilotage de la présence en ligne du projet.</p>
+                        </li>
+                    </ol>
+                </div>
+                <div>
+                    <h3 class="timeline-title">Formation</h3>
+                    <ol class="timeline">
+                        <li>
+                            <p class="when">2026 à 2027</p>
+                            <h4>MBA Big Data &amp; Intelligence Artificielle</h4>
+                            <p class="where">STUDI, titre RNCP niveau 7</p>
+                        </li>
+                        <li>
+                            <p class="when">2026 à 2027</p>
+                            <h4>Master 2 Probabilités &amp; Statistique, spécialité Statistique</h4>
+                            <p class="where">Université Félix Houphouët-Boigny</p>
+                        </li>
+                        <li>
+                            <p class="when">2025 à 2026</p>
+                            <h4>Master 2 Data Engineering</h4>
+                            <p class="where">ISAE-ISM Paris</p>
+                        </li>
+                        <li>
+                            <p class="when">2025 à 2026</p>
+                            <h4>Programme D-CLIC de l’OIF</h4>
+                            <p class="where">Développement web (3 badges) et DevOps</p>
+                        </li>
+                        <li>
+                            <p class="when">2024</p>
+                            <h4>Titre RNCP niveau 6 Chargé de communication</h4>
+                            <p class="where">ESGCV, formation suivie avec STUDI</p>
+                        </li>
+                        <li>
+                            <p class="when">2023</p>
+                            <h4>Licence Mathématiques &amp; Informatique</h4>
+                            <p class="where">Université Nangui Abrogoua</p>
+                        </li>
+                    </ol>
                 </div>
             </div>
         </div>
     </section>
 
-           <section id="projets" class="section-projects" style="padding-top: 100px;">
-        <div class="container">
-            <h2>Mon Portfolio</h2>
-            
-            <div class="projects-grid">
-
-                <div class="project-card">
-                    <img src="images/generateur-devis.jpg" alt="Aperçu de mon générateur de devis">
-                    <div class="card-content">
-                        <h5>Générateur de devis</h5>
-                        <p>Un générateur de devis dynamique en HTML, CSS et JS.</p>
-                        <a href="projets/generateur-devis/index.html" class="btn-secondary">Voir le projet</a>
-                    </div>
+    <section id="competences" class="section">
+        <div class="wrap">
+            <h2>Compétences</h2>
+            <div class="skills">
+                <div class="skill-group">
+                    <h3>Données</h3>
+                    <ul class="chips">
+                        <li>Python (pandas)</li>
+                        <li>SQL</li>
+                        <li>Pipelines ETL</li>
+                        <li>Statistique et probabilités</li>
+                        <li>Tableaux de bord</li>
+                        <li>Mention, Talkwalker</li>
+                    </ul>
                 </div>
-
-                <div class="project-card">
-                    <img src="images/todo-list.jpg" alt="Aperçu de l'application To-Do List">
-                    <div class="card-content">
-                        <h5>Application "To-Do List"</h5>
-                        <p>Une application "To-Do List" pour gérer les tâches quotidiennes.</p>
-                        <a href="projets/todo-list/index.html" class="btn-secondary">Voir le projet</a>
-                    </div>
+                <div class="skill-group">
+                    <h3>DevOps et web</h3>
+                    <ul class="chips">
+                        <li>Git et GitHub</li>
+                        <li>Linux</li>
+                        <li>Docker (bases)</li>
+                        <li>HTML et CSS</li>
+                        <li>JavaScript</li>
+                        <li>GitHub Pages</li>
+                    </ul>
                 </div>
-
-                <div class="project-card">
-                    <img src="images/calculatrice.jpg" alt="Aperçu de la calculatrice">
-                    <div class="card-content">
-                        <h5>Calculatrice Simple</h5>
-                        <p>Une calculatrice simple pour les opérations de base.</p>
-                        <a href="projets/calculatrice/index.html" class="btn-secondary">Voir le projet</a>
-                    </div>
+                <div class="skill-group">
+                    <h3>Savoir-être</h3>
+                    <ul class="chips">
+                        <li>Rigueur et esprit d’analyse</li>
+                        <li>Gestion de projet</li>
+                        <li>Rédaction</li>
+                        <li>Travail en équipe</li>
+                        <li>Apprentissage continu</li>
+                    </ul>
                 </div>
-                
-            </div>
-        </div>
-    </section>
-            </div>
-        </div>
-    </section>
-
-    <section id="competences" class="section-skills">
-        <div class="container">
-            <h2>Mes Compétences</h2>
-            
-            <div class="skills-grid">
-                
-                                <div class="skills-card">
-                    <h3>Data &amp; DevOps</h3>
-
-                    <div class="skill">
-                        <span class="skill-name">Statistique &amp; probabilités</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 80%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-name">Python (pandas, scripts)</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 65%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-name">SQL &amp; bases de données</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 65%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-name">Pipelines de données (ETL)</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 55%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-name">Git &amp; GitHub</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 70%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-name">Linux &amp; Docker (bases)</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 45%;"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills-card">
-                    <h3>Web &amp; outils</h3>
-
-                    <div class="skill">
-                        <span class="skill-name">HTML5 &amp; CSS3 (Flexbox, Grid, Responsive)</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 85%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-name">JavaScript (DOM, interactions)</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 65%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-name">Hébergement (GitHub Pages)</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 75%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-name">Veille &amp; analyse sociale (Mention, Talkwalker)</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 75%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-name">Conception (Canva, notions Figma)</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 60%;"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills-card">
-                    <h3>Compétences Comportementales</h3>
-
-                    <div class="skill">
-                        <span class="skill-name">Rigueur &amp; esprit d’analyse</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 85%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-name">Gestion de projets</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 85%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-name">Apprentissage continu</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 90%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-name">Collaboration</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 80%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-name">Communication &amp; rédaction</span>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 90%;"></div>
-                        </div>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
 
-    <section id="services" class="section-services" style="padding-top: 100px;">
-        <div class="container">
-            <h2>Mes Services</h2>
-            
-            <div class="services-grid">
-
-                                <div class="service-card">
-                    <i class="fa-solid fa-database"></i>
-                    <h3>Data Engineering</h3>
-                    <p>Collecte, nettoyage et transformation de données avec Python et SQL, pour des données fiables et prêtes à l’emploi.</p>
-                </div>
-
-                <div class="service-card">
-                    <i class="fa-solid fa-chart-line"></i>
-                    <h3>Analyse &amp; Statistique</h3>
-                    <p>Exploration de données, indicateurs et analyses statistiques pour répondre à des questions concrètes.</p>
-                </div>
-
-                <div class="service-card">
-                    <i class="fa-solid fa-chart-pie"></i>
-                    <h3>Tableaux de bord &amp; Reporting</h3>
-                    <p>Mise en forme des résultats en tableaux de bord et rapports clairs, utiles à la décision.</p>
-                </div>
-
-                <div class="service-card">
-                    <i class="fa-solid fa-gears"></i>
-                    <h3>Automatisation &amp; DevOps</h3>
-                    <p>Automatisation de tâches répétitives, gestion de versions avec Git et déploiement de projets.</p>
-                </div>
-
-                <div class="service-card">
-                    <i class="fa-solid fa-code"></i>
-                    <h3>Développement Web</h3>
-                    <p>Création de sites web modernes et responsives en HTML5, CSS3 et JavaScript, hébergés sur GitHub Pages.</p>
-                </div>
-
-                <div class="service-card">
-                    <i class="fa-solid fa-comments"></i>
-                    <h3>Communication des données</h3>
-                    <p>Traduction des résultats en messages simples et visuels, adaptés à chaque public.</p>
-                </div>
-
+    <section id="projets" class="section section-tint">
+        <div class="wrap">
+            <h2>Projets</h2>
+            <p class="section-intro">Des applications web réalisées pendant ma formation, en HTML, CSS et JavaScript.</p>
+            <div class="projects">
+                <article class="project">
+                    <img src="images/generateur-devis.jpg" alt="Aperçu du générateur de devis" loading="lazy">
+                    <div class="project-body">
+                        <h3>Générateur de devis</h3>
+                        <p>Calcule automatiquement un devis à partir des prestations choisies.</p>
+                        <a href="projets/generateur-devis/index.html" class="link">Voir le projet</a>
+                    </div>
+                </article>
+                <article class="project">
+                    <img src="images/todo-list.jpg" alt="Aperçu de l’application To-Do List" loading="lazy">
+                    <div class="project-body">
+                        <h3>To-Do List</h3>
+                        <p>Ajoute, coche et supprime les tâches du quotidien.</p>
+                        <a href="projets/todo-list/index.html" class="link">Voir le projet</a>
+                    </div>
+                </article>
+                <article class="project">
+                    <img src="images/calculatrice.jpg" alt="Aperçu de la calculatrice" loading="lazy">
+                    <div class="project-body">
+                        <h3>Calculatrice</h3>
+                        <p>Effectue les opérations de base dans le navigateur.</p>
+                        <a href="projets/calculatrice/index.html" class="link">Voir le projet</a>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="section-contact">
-        <div class="container">
-            <h2>Vous avez un projet en tête ? N'hésitez pas à me contacter</h2>
-            
-            <form id="contact-form" action="#" method="post">
-                <div class="form-group-row">
-                    <div class="form-group">
-                        <label for="prenom">Votre prénom</label> <input type="text" id="prenom" name="prenom">
-                    </div>
-                    <div class="form-group">
-                        <label for="nom">Votre nom</label> <input type="text" id="nom" name="nom">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="sujet">Votre sujet</label> <input type="text" id="sujet" name="sujet">
-                </div>
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="5"></textarea>
-                </div>
-                <button type="submit" class="btn">Envoyer</button>
-            </form>
+    <section id="services" class="section">
+        <div class="wrap">
+            <h2>Ce que je peux faire pour vous</h2>
+            <dl class="services">
+                <div><dt>Préparer vos données</dt><dd>Collecte, nettoyage et transformation avec Python et SQL, pour des données fiables et prêtes à l’emploi.</dd></div>
+                <div><dt>Analyser et mesurer</dt><dd>Indicateurs, analyses statistiques et réponses chiffrées à des questions concrètes.</dd></div>
+                <div><dt>Suivre vos résultats</dt><dd>Tableaux de bord et rapports clairs, utiles à la décision.</dd></div>
+                <div><dt>Automatiser</dt><dd>Scripts pour les tâches répétitives, gestion de versions avec Git, déploiement de projets.</dd></div>
+                <div><dt>Créer un site web</dt><dd>Sites modernes et responsives en HTML, CSS et JavaScript, mis en ligne sur GitHub Pages.</dd></div>
+                <div><dt>Expliquer les chiffres</dt><dd>Des résultats traduits en messages simples et visuels, adaptés à chaque public.</dd></div>
+            </dl>
         </div>
     </section>
 
-    <footer>
-        <footer class="footer">
-    <div class="container footer-content">
-        <p>Designed by <span class="accent-text">Donald kouassi</span> with HTML CSS JS</p>
-        <p>Tous droits réservés - 2025</p>
+    <section id="contact" class="contact">
+        <div class="wrap contact-grid">
+            <div>
+                <h2>Travaillons ensemble</h2>
+                <p>Une alternance, un stage, une mission ou une question sur un projet data : écrivez-moi, je réponds rapidement.</p>
+            </div>
+            <ul class="contact-links">
+                <li><a href="mailto:kouassy01@gmail.com"><span>E-mail</span>kouassy01@gmail.com</a></li>
+                <li><a href="https://www.linkedin.com/in/donald-kouassi-854319258" target="_blank" rel="noopener"><span>LinkedIn</span>donald-kouassi</a></li>
+                <li><a href="https://github.com/donaldkouassi" target="_blank" rel="noopener"><span>GitHub</span>donaldkouassi</a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="wrap footer-inner">
+        <p>© <span id="annee">2026</span> Donald Kouassi</p>
+        <p>Site conçu en HTML et CSS, hébergé sur GitHub Pages</p>
     </div>
-    </footer>
+</footer>
 
-    <script src="script.js"></script>
-
+<script src="script.js"></script>
 </body>
 </html>
